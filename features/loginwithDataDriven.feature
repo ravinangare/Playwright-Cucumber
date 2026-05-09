@@ -5,10 +5,17 @@ Feature: Data Driven Testing for Login Functionality
     When the user enters "<username>" and "<password>"
     And clicks the login button
     Then the user should be redirected to the dashboard
-
   Examples:
-    | username   | password   |
-    | user1      | pass1      |
-    | user2      | pass2      |
-    | user3      | pass3      | 
-    | user4      | pass4      |
+    | username    | password   |
+    | Admin       | admin123   |
+    | Admin       | admin123   |
+
+    Scenario Outline: Login with invalid credentials
+    Given the user is on the login page
+    When the user enters "<username>" and "<password>"
+    And clicks the login button
+    Then an error message should be displayed indicating invalid login
+  Examples:
+    | username    | password   |
+    | Admin1      | admin123   |
+    | Admin2      | admin123   |

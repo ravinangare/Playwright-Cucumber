@@ -29,3 +29,16 @@ Then('an error message should be displayed indicating invalid login', async func
     const errorMessage = await this.page.locator(".oxd-alert-content-text").textContent();
     assert.strictEqual(errorMessage.trim(), "Invalid credentials");
 });
+When('the user enters {string} and {string}', async function (username, password) {
+    await loginPage.login(username, password);
+   // return 'pending';
+});
+When('the user clicks on the {string} link', async function (string) {
+    await loginPage.clickForgotPasswordLink();
+});
+
+Then('the user should be redirected to the password recovery page', async function () {
+    await this.page.waitForURL("https://opensource-demo.orangehrmlive.com/web/index.php/auth/requestPasswordResetCode");
+    const url = await this.page.url();
+    assert.strictEqual(url, "https://opensource-demo.orangehrmlive.com/web/index.php/auth/requestPasswordResetCode");
+});
