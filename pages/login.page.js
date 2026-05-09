@@ -4,6 +4,7 @@ class LoginPage {
         this.usernameInput = "input[name='username']";
         this.passwordInput = "input[name='password']";
         this.loginButton = ".orangehrm-login-button";
+        this.fogotPasswordLink = ".orangehrm-login-forgot-header";
     }
     async navigate(){
         await this.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
@@ -14,6 +15,9 @@ class LoginPage {
     }
     async clickLoginButton(){
         await this.page.locator(this.loginButton).click();
+    }
+    async clickForgotPasswordLink(){
+        await this.page.locator(this.fogotPasswordLink).click();
     }
 }
 module.exports = {LoginPage};
